@@ -1750,7 +1750,7 @@ function totals(list) {
 
 function planText() {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]);
-  let t = `Development plan: next 12 months\nPathway year: ${y}\nPractice field(s): ${[...FSEL].join(', ') || '(not set)'}${SSEL.size ? `\nStructural sectors: ${[...SSEL].map(x => SECN[x]).join(', ')}` : ''}\nRole: ${[...RSEL].map(r => ROLEN[r]).join(', ') || '(not set)'}\nGoal: ${P.goal || '(not set)'}\n`;
+  let t = `Development plan: next 12 months\nPathway year: ${y}\nPractice field(s): ${[...FSEL].map(fname).join(', ') || '(not set)'}${SSEL.size ? `\nStructural sectors: ${[...SSEL].map(x => SECN[x]).join(', ')}` : ''}\nRole: ${[...RSEL].map(r => ROLEN[r]).join(', ') || '(not set)'}\nGoal: ${P.goal || '(not set)'}\n`;
   const gaps = EL.filter(el => gapAt(el, y) > 0);
   t += `Gaps against Year ${y} targets: ${gaps.length ? gaps.map(el => `(${el.id})${openSince(el, y) < y ? ' since Year ' + openSince(el, y) : ''}`).join(', ') : 'none recorded'}\n\n`;
   sel.forEach(el => {
@@ -1797,7 +1797,7 @@ const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
 function mentorText(withUrls) {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]), m = plan.mentor;
   let t = `Kia ora${m.name ? ' ' + m.name : ''},\n\nHere is my development plan for the next 12 months. I am in Year ${y} of the pathway.\n`;
-  if (FSEL.size) t += `Practice fields: ${[...FSEL].join(', ')}${SSEL.size ? ` (${[...SSEL].map(x => SECN[x]).join(', ')})` : ''}\n`;
+  if (FSEL.size) t += `Practice fields: ${[...FSEL].map(fname).join(', ')}${SSEL.size ? ` (${[...SSEL].map(x => SECN[x]).join(', ')})` : ''}\n`;
   if (P.goal) t += `My goal: ${P.goal}\n`;
   const g = EL.filter(e => gapAt(e, y) > 0);
   t += `\nGaps against the Year ${y} expectations:\n${g.length ? g.map(e => `- (${e.id}) ${e.name}: now ${PLAIN[rating(e.id, y).l].toLowerCase()}; aim ${PLAIN[target(e, y)].toLowerCase()}${openSince(e, y) < y ? ` (open since Year ${openSince(e, y)})` : ''}`).join('\n') : '- None recorded'}\n`;
@@ -1848,7 +1848,7 @@ function buildICS() {
     'BEGIN:VEVENT', `UID:cpeng-review-${now.getTime()}-${Math.random().toString(36).slice(2, 8)}@cpeng-map`, `DTSTAMP:${stamp}`,
     `DTSTART;TZID=Pacific/Auckland:${f(st.local)}`, `DTEND;TZID=Pacific/Auckland:${f(end)}`,
     `RRULE:FREQ=MONTHLY;INTERVAL=${n};COUNT=${count}`, 'SUMMARY:Development plan review', `DESCRIPTION:${icsEsc(remText())}`,
-    'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:CPEng plan review tomorrow', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Development plan review tomorrow', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
   return L.map(fold).join('\r\n') + '\r\n';
 }
 // Minimal store-only zip, used only if the viewer refuses .ics files.
@@ -1890,7 +1890,7 @@ function renderShare() {
   const st = remStart();
   if (st) {
     const s0 = st.local.toISOString(), e0 = new Date(st.local.getTime() + 30 * 60000).toISOString();
-    $('cal-owa').href = `https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${enc('CPEng plan review')}&body=${enc(remText())}&startdt=${enc(s0)}&enddt=${enc(e0)}`;
+    $('cal-owa').href = `https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${enc('Development plan review')}&body=${enc(remText())}&startdt=${enc(s0)}&enddt=${enc(e0)}`;
     const n = Number($('r-freq').value), count = Math.max(1, Math.round(12 / n));
     $('cal-msg').textContent = `The download adds ${count} review${count > 1 ? 's' : ''} over 12 months, each with a reminder the day before. Open the file in Outlook and choose Save & Close. The web link adds only the first review, for work or school Microsoft 365 accounts.`;
   }
