@@ -1610,7 +1610,7 @@ function buildICS() {
     'BEGIN:VEVENT', `UID:cpeng-review-${now.getTime()}-${Math.random().toString(36).slice(2, 8)}@cpeng-map`, `DTSTAMP:${stamp}`,
     `DTSTART;TZID=Pacific/Auckland:${f(st.local)}`, `DTEND;TZID=Pacific/Auckland:${f(end)}`,
     `RRULE:FREQ=MONTHLY;INTERVAL=${n};COUNT=${count}`, 'SUMMARY:Development plan review', `DESCRIPTION:${icsEsc(remText())}`,
-    'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:CPEng plan review tomorrow', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Development plan review tomorrow', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
   return L.map(fold).join('\r\n') + '\r\n';
 }
 // Minimal store-only zip, used only if the viewer refuses .ics files.
@@ -1652,7 +1652,7 @@ function renderShare() {
   const st = remStart();
   if (st) {
     const s0 = st.local.toISOString(), e0 = new Date(st.local.getTime() + 30 * 60000).toISOString();
-    $('cal-owa').href = `https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${enc('CPEng plan review')}&body=${enc(remText())}&startdt=${enc(s0)}&enddt=${enc(e0)}`;
+    $('cal-owa').href = `https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${enc('Development plan review')}&body=${enc(remText())}&startdt=${enc(s0)}&enddt=${enc(e0)}`;
     const n = Number($('r-freq').value), count = Math.max(1, Math.round(12 / n));
     $('cal-msg').textContent = `The download adds ${count} review${count > 1 ? 's' : ''} over 12 months, each with a reminder the day before. Open the file in Outlook and choose Save & Close. The web link adds only the first review, for work or school Microsoft 365 accounts.`;
   }
