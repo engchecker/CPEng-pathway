@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graduate to CPEng Pathway Map</title>
+<title>Engineering Learning Pathway</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -379,8 +379,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 <body>
 <div class="wrap" id="top">
   <header>
-    <h1>Graduate to CPEng Pathway Map</h1>
-    <p class="lede">Plan your path to Chartered Professional Engineer (CPEng) one year at a time. Tell us your practice fields and role, rate yourself against the 12 competence elements in rule 6(2) of the CPEng Rules 2026, and choose from grouped options for each gap.</p>
+    <h1>Engineering Learning Pathway</h1>
+    <p class="lede">Plan your professional development one year at a time, using the 12 competence elements in rule 6(2) of the CPEng Rules 2026 as a guide. Tell us your practice fields and role, rate yourself against each element, and choose from grouped learning options for each gap. This is a learning tool: completing it does not show that you meet the competence standard, because CPEng assessment looks at evidence from your own engineering work.</p>
   </header>
   <div class="pilot" role="note"><b>Pilot</b><span>This tool is a pilot. It takes about 10 minutes to try. Your plan stays on your device.</span></div>
 
@@ -522,7 +522,7 @@ const ST = [
   {id:1, name:'Foundation', s:0, e:1, focus:['a','b','g','h','j'], acts:['Supervised design and analysis','NZ standards, Building Code compliance paths and practice notes','Code of Ethical Conduct','Start a decision log'], gate:'Plan in place', crit:['Development plan mapped to the 12 elements','Mentor in place']},
   {id:2, name:'Developing', s:1, e:3, focus:['c','f','j','k','l'], acts:['Analysis and design on larger work packages','QA and contract administration','Complete the framework (about 120 hours) and move to Member class'], gate:'First self-review', crit:['Framework complete','First self-assessment against the 12 elements']},
   {id:3, name:'Responsibility', s:3, e:5, focus:['d','e','f','g','i'], acts:['Own parts of complex projects under recorded delegation','Manage engineering work packages','Risk, consenting and stakeholder engagement','Whole-of-life and sustainability factors in option choices'], gate:'Year-4 gap review', crit:['Gap review with a CPEng mentor','Practice field chosen','Candidate complex projects identified']},
-  {id:4, name:'Assessment', s:5, e:6, focus:'abcdefghijkl'.split(''), acts:['Work records and self-assessment','Confirm two CPEng referees','Mock interview','Submit and attend the assessment interview'], gate:'CPEng registered', crit:['Competence assessed against rule 6']}
+  {id:4, name:'Assessment', s:5, e:6, focus:'abcdefghijkl'.split(''), acts:['Work records and self-assessment','Confirm two CPEng referees','Mock interview','Submit and attend the assessment interview'], gate:'Decide whether to apply', crit:['Competence assessed against rule 6']}
 ];
 const PROV = [
   {name:'Development framework', who:'Engineering NZ', els:['a','b','c','h','j'], note:'Self-directed, about 120 hours over about 3 years, leading to Member class. Use it alongside project work to evidence the 12 elements.'},
@@ -1750,7 +1750,7 @@ function totals(list) {
 
 function planText() {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]);
-  let t = `CPEng development plan: next 12 months\nPathway year: ${y}\nPractice field(s): ${[...FSEL].map(fname).join(', ') || '(not set)'}${SSEL.size ? `\nStructural sectors: ${[...SSEL].map(x => SECN[x]).join(', ')}` : ''}\nRole: ${[...RSEL].map(r => ROLEN[r]).join(', ') || '(not set)'}\nGoal: ${P.goal || '(not set)'}\n`;
+  let t = `Development plan: next 12 months\nPathway year: ${y}\nPractice field(s): ${[...FSEL].join(', ') || '(not set)'}${SSEL.size ? `\nStructural sectors: ${[...SSEL].map(x => SECN[x]).join(', ')}` : ''}\nRole: ${[...RSEL].map(r => ROLEN[r]).join(', ') || '(not set)'}\nGoal: ${P.goal || '(not set)'}\n`;
   const gaps = EL.filter(el => gapAt(el, y) > 0);
   t += `Gaps against Year ${y} targets: ${gaps.length ? gaps.map(el => `(${el.id})${openSince(el, y) < y ? ' since Year ' + openSince(el, y) : ''}`).join(', ') : 'none recorded'}\n\n`;
   sel.forEach(el => {
@@ -1785,7 +1785,7 @@ function renderPlanSummary() {
 }
 
 // ---------- Pilot settings ----------
-const PILOT = { feedbackTo: '', name: 'CPEng pathway map pilot' }; // set feedbackTo to the pilot inbox
+const PILOT = { feedbackTo: '', name: 'engineering learning pathway pilot' }; // set feedbackTo to the pilot inbox
 let U = {}; try { U = JSON.parse(localStorage.getItem('cpeng-usage') || '{}') || {}; } catch (_) { U = {}; }
 function bump(k) { U[k] = (U[k] || 0) + 1; U.last = new Date().toISOString(); if (!U.first) U.first = U.last; try { localStorage.setItem('cpeng-usage', JSON.stringify(U)); } catch (_) {} }
 bump('visits');
@@ -1796,8 +1796,8 @@ const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
 
 function mentorText(withUrls) {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]), m = plan.mentor;
-  let t = `Kia ora${m.name ? ' ' + m.name : ''},\n\nHere is my CPEng development plan for the next 12 months. I am in Year ${y} of the pathway.\n`;
-  if (FSEL.size) t += `Practice fields: ${[...FSEL].map(fname).join(', ')}${SSEL.size ? ` (${[...SSEL].map(x => SECN[x]).join(', ')})` : ''}\n`;
+  let t = `Kia ora${m.name ? ' ' + m.name : ''},\n\nHere is my development plan for the next 12 months. I am in Year ${y} of the pathway.\n`;
+  if (FSEL.size) t += `Practice fields: ${[...FSEL].join(', ')}${SSEL.size ? ` (${[...SSEL].map(x => SECN[x]).join(', ')})` : ''}\n`;
   if (P.goal) t += `My goal: ${P.goal}\n`;
   const g = EL.filter(e => gapAt(e, y) > 0);
   t += `\nGaps against the Year ${y} expectations:\n${g.length ? g.map(e => `- (${e.id}) ${e.name}: now ${PLAIN[rating(e.id, y).l].toLowerCase()}; aim ${PLAIN[target(e, y)].toLowerCase()}${openSince(e, y) < y ? ` (open since Year ${openSince(e, y)})` : ''}`).join('\n') : '- None recorded'}\n`;
@@ -1816,7 +1816,7 @@ function mentorText(withUrls) {
   return t;
 }
 function mailParts() {
-  const subj = `My CPEng development plan: Year ${plan.year}`;
+  const subj = `My development plan: Year ${plan.year}`;
   let body = mentorText(true), note = '';
   if (enc(body).length > 1800) { body = mentorText(false); note = 'Links were left out to keep the email short enough for all mail apps. Print the plan to PDF and attach it if your mentor wants the links.'; }
   if (enc(body).length > 1900) { body = body.slice(0, 1200) + '\n\n[Shortened. I’ll bring the full plan.]'; note = 'The plan is long, so the email is shortened. Print the plan to PDF and attach it.'; }
@@ -1835,7 +1835,7 @@ function icsEsc(v) { return String(v).replace(/\\/g, '\\\\').replace(/\n/g, '\\n
 function fold(line) { const out = []; let l = line; while (l.length > 74) { out.push(l.slice(0, 74)); l = ' ' + l.slice(74); } out.push(l); return out.join('\r\n'); }
 function remText() {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]);
-  return `Review your CPEng development plan.\n\n1. Re-rate yourself for Year ${y} on the pathway map.\n2. Add evidence for work done since the last review.\n3. Check progress on: ${sel.length ? sel.map(e => `(${e.id}) ${e.name}`).join(', ') : 'your focus elements'}.\n4. Book time with ${plan.mentor.name || 'your mentor'} if a gap is not moving.`;
+  return `Review your development plan.\n\n1. Re-rate yourself for Year ${y} on the pathway map.\n2. Add evidence for work done since the last review.\n3. Check progress on: ${sel.length ? sel.map(e => `(${e.id}) ${e.name}`).join(', ') : 'your focus elements'}.\n4. Book time with ${plan.mentor.name || 'your mentor'} if a gap is not moving.`;
 }
 function buildICS() {
   const st = remStart(); if (!st) return null;
@@ -1843,11 +1843,11 @@ function buildICS() {
   const end = new Date(st.local.getTime() + 30 * 60000);
   const f = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   const now = new Date(), stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//cpeng-pathway//CPEng pathway map//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//cpeng-pathway//engineering learning pathway//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
     'BEGIN:VTIMEZONE','TZID:Pacific/Auckland','BEGIN:STANDARD','DTSTART:19700405T030000','RRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=1SU','TZOFFSETFROM:+1300','TZOFFSETTO:+1200','TZNAME:NZST','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700927T020000','RRULE:FREQ=YEARLY;BYMONTH=9;BYDAY=-1SU','TZOFFSETFROM:+1200','TZOFFSETTO:+1300','TZNAME:NZDT','END:DAYLIGHT','END:VTIMEZONE',
     'BEGIN:VEVENT', `UID:cpeng-review-${now.getTime()}-${Math.random().toString(36).slice(2, 8)}@cpeng-map`, `DTSTAMP:${stamp}`,
     `DTSTART;TZID=Pacific/Auckland:${f(st.local)}`, `DTEND;TZID=Pacific/Auckland:${f(end)}`,
-    `RRULE:FREQ=MONTHLY;INTERVAL=${n};COUNT=${count}`, 'SUMMARY:CPEng plan review', `DESCRIPTION:${icsEsc(remText())}`,
+    `RRULE:FREQ=MONTHLY;INTERVAL=${n};COUNT=${count}`, 'SUMMARY:Development plan review', `DESCRIPTION:${icsEsc(remText())}`,
     'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:CPEng plan review tomorrow', 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
   return L.map(fold).join('\r\n') + '\r\n';
 }
@@ -1918,7 +1918,7 @@ function fbBody() {
 }
 function renderFeedback() {
   const el = $('feedback'); if (el.hidden) return;
-  const body = fbBody(), to = PILOT.feedbackTo, subj = 'Feedback: CPEng pathway map pilot';
+  const body = fbBody(), to = PILOT.feedbackTo, subj = 'Feedback: engineering learning pathway pilot';
   el.innerHTML = `<div class="wzhead"><h2 id="fb-h">Your feedback</h2><button class="linkbtn" data-fb="close">Close</button></div>
     <p class="hint" style="margin:0">Six quick questions. We don’t collect your name; the email comes from your own account, so we will see your address. Answers are used only to improve this tool.</p>
     ${FBQ.map(q => `<div class="fbq"><b>${esc(q[1])}</b><div class="scale">${q[2] ? Array.from({ length: q[2] }, (_, i) => i + 1).map(v => `<button data-fbq="${q[0]}:${v}" aria-pressed="${FB.a[q[0]] == v}">${v}</button>`).join('') + `<small><span>${esc(q[3])}</span><span>${esc(q[4])}</span></small>` : q[3].map(v => `<button data-fbq="${q[0]}:${v}" aria-pressed="${FB.a[q[0]] === v}">${v}</button>`).join('')}</div></div>`).join('')}
@@ -1955,7 +1955,7 @@ document.addEventListener('click', async e => {
 $('feedback').addEventListener('input', e => {
   if (e.target.id !== 'fb-text') return;
   FB.text = e.target.value;
-  const body = enc(fbBody()), to = enc(PILOT.feedbackTo), subj = enc('Feedback: CPEng pathway map pilot'), a = $('feedback').querySelectorAll('[data-u="fbsend"]');
+  const body = enc(fbBody()), to = enc(PILOT.feedbackTo), subj = enc('Feedback: engineering learning pathway pilot'), a = $('feedback').querySelectorAll('[data-u="fbsend"]');
   a[0].href = `mailto:${to}?subject=${subj}&body=${body}`; a[1].href = `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${subj}&body=${body}`;
 });
 
