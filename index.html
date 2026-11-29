@@ -398,7 +398,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 
   <section class="card fields" id="fields">
     <div class="fieldhead"><h2><span class="stepno">1</span>My practice fields and role</h2><span class="libctx" id="field-msg"></span><button class="btn small" data-fclear="1">Clear</button></div>
-    <p class="hint" style="margin:4px 0 10px">Professional resources apply to everyone. Technical resources appear only for the practice fields you pick, so choose every field you are working towards.</p>
+    <p class="hint" style="margin:4px 0 10px">Professional resources apply to everyone. Technical resources appear only for the practice fields you pick, so choose every field you are working towards. The fields are the Registration Authority’s, except General Practice, which is proposed only.</p>
     <div class="providers" id="field-chips" role="group" aria-label="Practice fields"></div>
     <div id="sector-wrap"></div>
     <h3 style="margin:14px 0 4px">My role</h3>
@@ -1521,14 +1521,14 @@ function renderFields() {
   $('field-chips').innerHTML = FIELDS.map(f => `<button class="chip" data-field="${esc(f)}" aria-pressed="${FSEL.has(f)}">${esc(fname(f))}</button>`).join('');
   $('field-msg').innerHTML = FSEL.size ? `<b>${FSEL.size}</b> selected · ${tech.filter(fieldOk).length} of ${tech.length} technical resources shown` : `<b>None selected</b> · showing professional resources only; ${tech.length} technical resources hidden`;
   const thin = [...FSEL].filter(f => f !== 'Engineering Management' && tech.filter(r => r.f.includes(f)).length < 3);
-  const n = FSEL.size, cpd = 40 + 15 * Math.max(0, n - 1);
+  const n = FSEL.size, nOff = [...FSEL].filter(f => f !== 'General Practice').length, cpd = 40 + 15 * Math.max(0, nOff - 1);
   const xs = [...new Set(tech.filter(r => fieldOk(r) && isCross(r)).map(r => r.x))].sort();
   const notes = [...FSEL].filter(f => FNOTE[f]).map(f => `<li><b>${esc(f)}:</b> ${esc(FNOTE[f])}</li>`).join('');
   const groups = [...FSEL].filter(f => FGRP[f]).map(f => `<li><b>${esc(f)}:</b> ${esc(FGRP[f])}</li>`).join('');
   const memN = RES.filter(r => r.a === 'members' && fieldOk(r)).length;
   if (false) $('member-callout').innerHTML = `<b>${memN} Engineering NZ member resources</b> match your choices: practice notes, guidance, templates and courses that members download free. <a href="${MEMBERS}" target="_blank" rel="noopener">Member log-in</a> · <a href="${JOIN}" target="_blank" rel="noopener">Join Engineering NZ</a>`;
   $('field-info').innerHTML = n ? `<div><h4>Cross-field technical topics for your fields</h4><p class="hint" style="margin:0 0 6px">Technical knowledge that applies across several fields. Select a topic to see its resources.</p><div class="providers">${xs.map(x => `<button class="chip" data-xt="${esc(x)}" aria-pressed="${state.xt === x}" title="${esc(CROSSD[x] || '')}">${esc(x)}</button>`).join('') || '<span class="hint">None for these fields yet.</span>'}</div></div>
-    <div><h4>CPD for CPEng</h4><p style="margin:0">${cpd} hours a year for ${n} practice field${n > 1 ? 's' : ''}: 40 hours plus 15 for each additional field (Registration Authority).</p>${notes ? `<h4 style="margin-top:10px">Field notes</h4><ul class="tight">${notes}</ul>` : ''}</div>
+    <div><h4>CPD for CPEng</h4><p style="margin:0">${cpd} hours a year for ${nOff || 1} practice field${nOff > 1 ? 's' : ''}: 40 hours plus 15 for each additional field (Registration Authority).${FSEL.has('General Practice') ? ' General Practice is not counted, because it is not a registered field.' : ''}</p>${notes ? `<h4 style="margin-top:10px">Field notes</h4><ul class="tight">${notes}</ul>` : ''}</div>
     <div><h4>Technical groups to join</h4>${groups ? `<ul class="tight">${groups}</ul>` : '<p class="hint" style="margin:0">No specific group listed.</p>'}<p class="hint" style="margin:4px 0 0"><a href="${TIG}" target="_blank" rel="noopener">Engineering NZ technical groups</a></p></div>` : '';
   $('sector-wrap').innerHTML = (FSEL.has('Structural') ? sectorChips() : '') + (FSEL.has('General Practice') ? gpBox() : '');
   if (false) $('field-gap').textContent = thin.length ? `Few technical resources found so far for ${thin.join(', ')}. Your employer and the relevant professional body will be the main sources.` : '';
@@ -1655,7 +1655,7 @@ function renderSetup() {
   el.className = 'card setup';
   const st = WZ.step, bar = `<div class="wzbar">${['Fields','Role','Year','Rate','Done'].map((x, i) => `<span class="${i + 1 === st ? 'on' : i + 1 < st ? 'done' : ''}">${i + 1}. ${x}</span>`).join('')}</div>`;
   let body = '';
-  if (st === 1) body = `<h2>Which practice fields are you working towards?</h2><p class="hint">Pick one or more. Professional resources apply whatever you choose.</p><div class="providers">${FIELDS.map(f => `<button class="chip" data-field="${esc(f)}" aria-pressed="${FSEL.has(f)}">${esc(fname(f))}</button>`).join('')}</div>
+  if (st === 1) body = `<h2>Which practice fields are you working towards?</h2><p class="hint">Pick one or more. Professional resources apply whatever you choose. General Practice is a proposed field, not yet on the Register.</p><div class="providers">${FIELDS.map(f => `<button class="chip" data-field="${esc(f)}" aria-pressed="${FSEL.has(f)}">${esc(fname(f))}</button>`).join('')}</div>
     ${FSEL.has('Structural') ? sectorChips() : ''}${FSEL.has('General Practice') ? gpBox() : ''}
     <div class="wznav"><button class="btn primary" data-wz="next">${FSEL.size ? 'Next' : 'Skip for now'}</button></div>`;
   else if (st === 2) body = `<h2>What kind of work do you do, or want to move into?</h2><p class="hint">Pick any that apply. Options that suit your role are shown first.</p><div class="providers">${ROLES.map(r => `<button class="chip" data-role="${r[0]}" aria-pressed="${RSEL.has(r[0])}">${esc(r[1])}</button>`).join('')}</div>
@@ -1750,7 +1750,7 @@ function totals(list) {
 
 function planText() {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]);
-  let t = `CPEng development plan: next 12 months\nPathway year: ${y}\nPractice field(s): ${[...FSEL].join(', ') || '(not set)'}${SSEL.size ? `\nStructural sectors: ${[...SSEL].map(x => SECN[x]).join(', ')}` : ''}\nRole: ${[...RSEL].map(r => ROLEN[r]).join(', ') || '(not set)'}\nGoal: ${P.goal || '(not set)'}\n`;
+  let t = `CPEng development plan: next 12 months\nPathway year: ${y}\nPractice field(s): ${[...FSEL].map(fname).join(', ') || '(not set)'}${SSEL.size ? `\nStructural sectors: ${[...SSEL].map(x => SECN[x]).join(', ')}` : ''}\nRole: ${[...RSEL].map(r => ROLEN[r]).join(', ') || '(not set)'}\nGoal: ${P.goal || '(not set)'}\n`;
   const gaps = EL.filter(el => gapAt(el, y) > 0);
   t += `Gaps against Year ${y} targets: ${gaps.length ? gaps.map(el => `(${el.id})${openSince(el, y) < y ? ' since Year ' + openSince(el, y) : ''}`).join(', ') : 'none recorded'}\n\n`;
   sel.forEach(el => {
@@ -1773,8 +1773,8 @@ function renderPlanSummary() {
   if (!sel.length) { $('plan-summary').innerHTML = '<p class="hint" style="margin:0">Tick “Develop this” on at least one element to build your plan for this year.</p>' + evHTML; return; }
   const allRes = [...new Set(sel.flatMap(e => P.res[e.id] || []))].map(t => RES.find(r => r.t === t)).filter(Boolean);
   const mem = allRes.filter(r => r.a === 'members').length;
-  const n = FSEL.size, cpd = 40 + 15 * Math.max(0, n - 1), tt = totals(allRes);
-  $('plan-summary').innerHTML = `<div><h3>Plan summary · Year ${y}</h3>${P.goal ? `<p style="margin:4px 0 0"><b>Goal:</b> ${esc(P.goal)}</p>` : ''}${n ? `<p style="margin:4px 0 0"><b>Practice fields:</b> ${esc([...FSEL].join(', '))}${SSEL.size ? ` · ${esc([...SSEL].map(x => SECN[x]).join(', '))}` : ''}</p>` : ''}${RSEL.size ? `<p style="margin:4px 0 0"><b>Role:</b> ${esc([...RSEL].map(r => ROLEN[r]).join(', '))}</p>` : ''}</div>
+  const n = FSEL.size, nOff = [...FSEL].filter(f => f !== 'General Practice').length, cpd = 40 + 15 * Math.max(0, nOff - 1), tt = totals(allRes);
+  $('plan-summary').innerHTML = `<div><h3>Plan summary · Year ${y}</h3>${P.goal ? `<p style="margin:4px 0 0"><b>Goal:</b> ${esc(P.goal)}</p>` : ''}${n ? `<p style="margin:4px 0 0"><b>Practice fields:</b> ${esc([...FSEL].map(fname).join(', '))}${SSEL.size ? ` · ${esc([...SSEL].map(x => SECN[x]).join(', '))}` : ''}</p>` : ''}${RSEL.size ? `<p style="margin:4px 0 0"><b>Role:</b> ${esc([...RSEL].map(r => ROLEN[r]).join(', '))}</p>` : ''}</div>
     <div class="shortlist"><div><b>${allRes.length}</b><span>options chosen</span></div><div><b>${tt.cost ? (tt.from ? 'from ' : '') + '$' + tt.cost.toLocaleString('en-NZ') : '$0'}</b><span>known cost (NZD)${tt.unpriced ? `; ${tt.unpriced} paid item${tt.unpriced > 1 ? 's' : ''} without a price` : ''}</span></div><div><b>${tt.hrs || '?'} of ${cpd}</b><span>CPD hours listed, of your yearly target${tt.hrs ? '' : ' (most items don’t list hours)'}</span></div>${mem ? `<div><b>${mem}</b><span>members-only resources</span></div>` : ''}</div>
     ${sel.map(el => { const r = rating(el.id, y), gp = gapAt(el, y); return `<div><b>(${el.id}) ${esc(el.name)}</b> · now: ${r ? PLAIN[r.l].toLowerCase() : 'not rated'}; aim: ${PLAIN[target(el, y)].toLowerCase()}${gp > 0 && openSince(el, y) < y ? ` · gap open since Year ${openSince(el, y)}` : ''}
       ${P.how[el.id] ? `<br>${esc(P.how[el.id])}` : ''}
@@ -1797,7 +1797,7 @@ const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
 function mentorText(withUrls) {
   const y = plan.year, P = cur(), sel = EL.filter(e => P.sel[e.id]), m = plan.mentor;
   let t = `Kia ora${m.name ? ' ' + m.name : ''},\n\nHere is my CPEng development plan for the next 12 months. I am in Year ${y} of the pathway.\n`;
-  if (FSEL.size) t += `Practice fields: ${[...FSEL].join(', ')}${SSEL.size ? ` (${[...SSEL].map(x => SECN[x]).join(', ')})` : ''}\n`;
+  if (FSEL.size) t += `Practice fields: ${[...FSEL].map(fname).join(', ')}${SSEL.size ? ` (${[...SSEL].map(x => SECN[x]).join(', ')})` : ''}\n`;
   if (P.goal) t += `My goal: ${P.goal}\n`;
   const g = EL.filter(e => gapAt(e, y) > 0);
   t += `\nGaps against the Year ${y} expectations:\n${g.length ? g.map(e => `- (${e.id}) ${e.name}: now ${PLAIN[rating(e.id, y).l].toLowerCase()}; aim ${PLAIN[target(e, y)].toLowerCase()}${openSince(e, y) < y ? ` (open since Year ${openSince(e, y)})` : ''}`).join('\n') : '- None recorded'}\n`;
